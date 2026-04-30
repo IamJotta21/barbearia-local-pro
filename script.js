@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Generate WhatsApp Link
         const waMessage = `Olá! Gostaria de confirmar meu agendamento:\n\n*Nome:* ${name}\n*Serviço:* ${serviceName}\n*Profissional:* ${barberName}\n*Data:* ${formattedDate}\n*Horário:* ${time}\n\nAguardando confirmação, obrigado!`;
-        const waUrl = `https://wa.me/5500000000000?text=${encodeURIComponent(waMessage)}`;
+        const waUrl = `https://wa.me/5575981526956?text=${encodeURIComponent(waMessage)}`;
         document.getElementById('whatsappSendBtn').href = waUrl;
 
         // Save to localStorage
