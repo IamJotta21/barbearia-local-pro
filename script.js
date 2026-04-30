@@ -177,6 +177,27 @@ document.addEventListener('DOMContentLoaded', () => {
         allBooked[date].push(time);
         localStorage.setItem('booked_slots', JSON.stringify(allBooked));
 
+        // Send to Telegram
+        const botToken = '8709028596:AAG1Xxbh0KBHU14Ssu-vPH1-S0uL-f9-Tyo';
+        const chatId = '6428995650';
+        
+        if (botToken !== 'COLE_SEU_TOKEN_AQUI') {
+            const telegramMessage = `🔔 *Novo Agendamento!*\n\n👤 *Cliente:* ${name}\n📱 *WhatsApp:* ${phone}\n✂️ *Serviço:* ${serviceName}\n📅 *Data:* ${formattedDate}\n⏰ *Horário:* ${time}\n💰 *Valor:* R$ ${servicePrice}`;
+            
+            const telegramUrl = `https://api.telegram.org/bot${botToken}/sendMessage`;
+            fetch(telegramUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    chat_id: chatId,
+                    text: telegramMessage,
+                    parse_mode: 'Markdown'
+                })
+            }).catch(err => console.error('Erro ao enviar para o Telegram:', err));
+        }
+
         // Hide Form, Show Success
         bookingForm.classList.add('hidden');
         document.getElementById('bookingSuccess').classList.remove('hidden');
