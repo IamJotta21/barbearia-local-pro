@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Local Pro | Estilo e Tradição</title>
+    <meta name="description" content="A melhor barbearia da cidade. Cortes modernos, barba, e um ambiente premium para você.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="ph-fill ph-scissors"></i>
+                <span>Barbearia <strong>Local Pro</strong></span>
+            </a>
+            
+            <nav class="navbar">
+                <ul class="nav-menu">
+                    <li><a href="#inicio" class="nav-link">Início</a></li>
+                    <li><a href="#servicos" class="nav-link">Serviços</a></li>
+                    <li><a href="#barbeiros" class="nav-link">Barbeiros</a></li>
+                    <li><a href="#galeria" class="nav-link">Galeria</a></li>
+                    <li><a href="#avaliacoes" class="nav-link">Avaliações</a></li>
+                    <li><a href="#localizacao" class="nav-link">Localização</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#agendamento" class="btn btn-primary">Agendar</a>
+                <button class="mobile-toggle" aria-label="Abrir Menu">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="inicio" class="hero">
+            <div class="hero-overlay"></div>
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="status-badge" id="shop-status">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Calculando status...</span>
+                    </div>
+                    <h1 class="hero-title">O seu estilo elevado a um <span>novo nível</span>.</h1>
+                    <p class="hero-subtitle">Experimente o melhor corte da cidade. Profissionalismo, ambiente premium e atendimento de excelência.</p>
+                    <div class="hero-buttons">
+                        <a href="#agendamento" class="btn btn-primary btn-large">
+                            <i class="ph-bold ph-calendar-plus"></i> Agendar Agora
+                        </a>
+                        <a href="https://wa.me/5500000000000?text=Olá,%20quero%20agendar%20um%20horário%20na%20barbearia." target="_blank" class="btn btn-outline btn-large">
+                            <i class="ph-bold ph-whatsapp-logo"></i> Chamar no WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Serviços Section -->
+        <section id="servicos" class="section services">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Nossos <span>Serviços</span></h2>
+                    <p class="section-subtitle">Cortes clássicos e modernos executados com perfeição.</p>
+                </div>
+
+                <div class="services-grid">
+                    <!-- Service 1 -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="ph ph-scissors"></i>
+                        </div>
+                        <div class="service-info">
+                            <h3>Corte Simples</h3>
+                            <p>Corte tradicional na tesoura ou máquina, com acabamento impecável.</p>
+                            <div class="service-meta">
+                                <span class="time"><i class="ph ph-clock"></i> 30 min</span>
+                                <span class="price">R$ 40</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline btn-full" onclick="selectService('Corte Simples', 40)">Agendar</button>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="ph ph-magic-wand"></i>
+                        </div>
+                        <div class="service-info">
+                            <h3>Degradê</h3>
+                            <p>Fade moderno com transição perfeita e alinhamento de perfil.</p>
+                            <div class="service-meta">
+                                <span class="time"><i class="ph ph-clock"></i> 40 min</span>
+                                <span class="price">R$ 50</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline btn-full" onclick="selectService('Degradê', 50)">Agendar</button>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="ph ph-user"></i>
+                        </div>
+                        <div class="service-info">
+                            <h3>Corte + Barba</h3>
+                            <p>O pacote completo para renovar o visual. Cabelo e barba alinhados.</p>
+                            <div class="service-meta">
+                                <span class="time"><i class="ph ph-clock"></i> 50 min</span>
+                                <span class="price">R$ 65</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline btn-full" onclick="selectService('Corte + Barba', 65)">Agendar</button>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="ph ph-drop"></i>
+                        </div>
+                        <div class="service-info">
+                            <h3>Barba Completa</h3>
+                            <p>Modelagem de barba com toalha quente e produtos premium.</p>
+                            <div class="service-meta">
+                                <span class="time"><i class="ph ph-clock"></i> 30 min</span>
+                                <span class="price">R$ 35</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline btn-full" onclick="selectService('Barba Completa', 35)">Agendar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Promoções e Fidelidade -->
+        <section class="section promotions">
+            <div class="container">
+                <div class="promo-grid">
+                    <div class="promo-card loyalty">
+                        <div class="promo-content">
+                            <h3>Programa de Fidelidade</h3>
+                            <p>A cada <strong>10 cortes</strong>, você ganha <strong>1 corte grátis!</strong></p>
+                            <i class="ph-fill ph-star icon-bg"></i>
+                        </div>
+                    </div>
+                    <div class="promo-card deal">
+                        <div class="promo-content">
+                            <h3>Quarta do Degradê</h3>
+                            <p>Toda quarta-feira ganhe <strong>R$ 5 OFF</strong> no corte Degradê.</p>
+                            <i class="ph-fill ph-tag icon-bg"></i>
+                        </div>
+                    </div>
+                    <div class="promo-card deal">
+                        <div class="promo-content">
+                            <h3>Indique um Amigo</h3>
+                            <p>Traga um amigo e ambos ganham <strong>brindes exclusivos</strong>.</p>
+                            <i class="ph-fill ph-users icon-bg"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barbeiros Section -->
+        <section id="barbeiros" class="section barbers">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Nosso <span>Especialista</span></h2>
+                    <p class="section-subtitle">Profissional qualificado para entregar o melhor resultado.</p>
+                </div>
+
+                <div class="barbers-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 400px)); justify-content: center;">
+                    <div class="barber-card">
+                        <div class="barber-img">
+                            <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&q=80&w=400" alt="André">
+                        </div>
+                        <div class="barber-info">
+                            <h3>André</h3>
+                            <p class="specialty">Especialista em Degradê e Barboterapia</p>
+                            <button class="btn btn-primary btn-sm" onclick="selectBarber('André')">Agendar com André</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Agendamento Section -->
+        <section id="agendamento" class="section booking">
+            <div class="container booking-container">
+                <div class="booking-content">
+                    <h2 class="section-title">Agende seu <span>Horário</span></h2>
+                    <p>Fácil, rápido e sem complicações. Escolha as opções abaixo e garanta seu horário conosco.</p>
+                    <ul class="booking-steps">
+                        <li><i class="ph-fill ph-check-circle"></i> Escolha o serviço</li>
+                        <li><i class="ph-fill ph-check-circle"></i> Selecione o profissional</li>
+                        <li><i class="ph-fill ph-check-circle"></i> Defina a data e horário</li>
+                        <li><i class="ph-fill ph-check-circle"></i> Confirme via WhatsApp</li>
+                    </ul>
+                </div>
+                
+                <div class="booking-form-wrapper">
+                    <form id="bookingForm" class="booking-form">
+                        
+                        <!-- Serviços Options -->
+                        <div class="form-group">
+                            <label>1. Serviço</label>
+                            <div class="options-grid" id="serviceOptions">
+                                <label class="option-card">
+                                    <input type="radio" name="service" value="Corte Simples" data-price="40" required>
+                                    <span>Corte Simples</span>
+                                    <small>R$ 40</small>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="service" value="Degradê" data-price="50">
+                                    <span>Degradê</span>
+                                    <small>R$ 50</small>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="service" value="Corte + Barba" data-price="65">
+                                    <span>Corte + Barba</span>
+                                    <small>R$ 65</small>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="service" value="Barba Completa" data-price="35">
+                                    <span>Barba</span>
+                                    <small>R$ 35</small>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Barbeiros Options -->
+                        <div class="form-group hidden">
+                            <label>2. Profissional</label>
+                            <div class="options-grid" id="barberOptions">
+                                <label class="option-card">
+                                    <input type="radio" name="barber" value="André" required checked>
+                                    <span>André</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Data e Hora -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bookingDate">3. Data</label>
+                                <input type="date" id="bookingDate" name="date" required>
+                                <small class="error-msg" id="dateError">Não abrimos aos domingos.</small>
+                            </div>
+                            <div class="form-group">
+                                <label>4. Horário</label>
+                                <div class="time-options-grid" id="bookingTime">
+                                    <div style="color: var(--color-text-muted); font-size: 0.9rem;">Selecione a data primeiro</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dados do Cliente -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="clientName">5. Seu Nome</label>
+                                <input type="text" id="clientName" name="name" placeholder="Ex: João Silva" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="clientPhone">6. WhatsApp</label>
+                                <input type="tel" id="clientPhone" name="phone" placeholder="(00) 00000-0000" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full btn-large" id="submitBooking">
+                            Confirmar Agendamento
+                        </button>
+                    </form>
+
+                    <!-- Tela de Sucesso (Oculta) -->
+                    <div id="bookingSuccess" class="booking-success hidden">
+                        <i class="ph-fill ph-check-circle success-icon"></i>
+                        <h3>Tudo Certo!</h3>
+                        <p>Agendamento pré-confirmado com sucesso.</p>
+                        <div class="summary-card">
+                            <p><strong>Nome:</strong> <span id="summaryName"></span></p>
+                            <p><strong>Serviço:</strong> <span id="summaryService"></span></p>
+                            <p><strong>Profissional:</strong> <span id="summaryBarber"></span></p>
+                            <p><strong>Data:</strong> <span id="summaryDate"></span> às <span id="summaryTime"></span></p>
+                            <p><strong>Valor:</strong> R$ <span id="summaryPrice"></span></p>
+                        </div>
+                        <a href="#" id="whatsappSendBtn" class="btn btn-whatsapp btn-full" target="_blank">
+                            <i class="ph-bold ph-whatsapp-logo"></i> Enviar Confirmação no WhatsApp
+                        </a>
+                        <button class="btn btn-outline btn-full mt-3" id="newBookingBtn">Novo Agendamento</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeria Section -->
+        <section id="galeria" class="section gallery">
+            <div class="container">
+                <div class="section-header center">
+                    <h2 class="section-title">Nossa <span>Galeria</span></h2>
+                    <p class="section-subtitle">Confira o resultado do nosso trabalho.</p>
+                </div>
+                
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?auto=format&fit=crop&q=80&w=600" alt="Corte Degradê">
+                        <div class="gallery-overlay"><span>Degradê</span></div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&q=80&w=600" alt="Corte Moderno">
+                        <div class="gallery-overlay"><span>Corte Moderno</span></div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&q=80&w=600" alt="Barba">
+                        <div class="gallery-overlay"><span>Barboterapia</span></div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?auto=format&fit=crop&q=80&w=600" alt="Corte Social">
+                        <div class="gallery-overlay"><span>Corte Social</span></div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=600" alt="Antes e Depois">
+                        <div class="gallery-overlay"><span>Antes e Depois</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Avaliações Section -->
+        <section id="avaliacoes" class="section testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">O que <span>dizem</span></h2>
+                    <p class="section-subtitle">A satisfação dos nossos clientes é nossa prioridade.</p>
+                </div>
+
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="comment">"Melhor barbearia da cidade. O ambiente é sensacional e o atendimento do Carlos é impecável."</p>
+                        <div class="client">
+                            <div class="client-avatar">M</div>
+                            <div class="client-info">
+                                <strong>Marcelo Souza</strong>
+                                <span>Cliente há 1 ano</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="comment">"Fiz o corte + barba com o André e ficou perfeito. Ganharam um cliente fiel. Super recomendo!"</p>
+                        <div class="client">
+                            <div class="client-avatar">R</div>
+                            <div class="client-info">
+                                <strong>Rafael Lima</strong>
+                                <span>Primeira visita</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star-half"></i>
+                        </div>
+                        <p class="comment">"Ambiente muito agradável, climatizado e com bom papo. Paulo manda muito bem no corte clássico."</p>
+                        <div class="client">
+                            <div class="client-avatar">F</div>
+                            <div class="client-info">
+                                <strong>Fernando Costa</strong>
+                                <span>Cliente frequente</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Localização Section -->
+        <section id="localizacao" class="section location">
+            <div class="container">
+                <div class="location-wrapper">
+                    <div class="location-info">
+                        <h2 class="section-title">Como <span>Chegar</span></h2>
+                        <p>Estamos localizados no coração da cidade, com fácil acesso e estacionamento.</p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <i class="ph-fill ph-map-pin"></i>
+                                <div>
+                                    <strong>Endereço</strong>
+                                    <p>Rua das Flores, 123 - Centro<br>Cidade Pequena, SP - 00000-000</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="ph-fill ph-clock"></i>
+                                <div>
+                                    <strong>Horário de Funcionamento</strong>
+                                    <p>Segunda a Sábado: 08:00 às 20:00<br>Domingo: Fechado</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="https://maps.google.com/?q=Rua+das+Flores,123,Centro" target="_blank" class="btn btn-outline">
+                            <i class="ph-bold ph-map-trifold"></i> Abrir no Maps
+                        </a>
+                    </div>
+                    <div class="location-map">
+                        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=800" alt="Mapa de localização">
+                        <div class="map-overlay">
+                            <div class="map-pin">
+                                <i class="ph-fill ph-map-pin"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <i class="ph-fill ph-scissors"></i>
+                    <span>Barbearia <strong>Local Pro</strong></span>
+                </a>
+                <p>Estilo, tradição e excelência em cada corte.</p>
+                <div class="social-links">
+                    <a href="#"><i class="ph-fill ph-instagram-logo"></i></a>
+                    <a href="#"><i class="ph-fill ph-facebook-logo"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Links Úteis</h3>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#agendamento">Agendar</a></li>
+                    <li><a href="painel.html" target="_blank" class="admin-link">Painel do Dono</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>Contato</h3>
+                <p><i class="ph-fill ph-whatsapp-logo"></i> (00) 90000-0000</p>
+                <p><i class="ph-fill ph-envelope"></i> contato@localpro.com.br</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Barbearia Local Pro. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão flutuante WhatsApp -->
+    <a href="https://wa.me/5500000000000?text=Olá,%20quero%20agendar%20um%20horário%20na%20barbearia." class="floating-whatsapp" target="_blank" aria-label="Fale conosco no WhatsApp">
+        <i class="ph-fill ph-whatsapp-logo"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>

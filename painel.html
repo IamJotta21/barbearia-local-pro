@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Dono | Barbearia Local Pro</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: var(--color-bg);
+            padding-top: 0;
+        }
+        
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background-color: var(--color-surface);
+            border-right: 1px solid var(--color-surface-light);
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar .logo {
+            margin-bottom: 48px;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-grow: 1;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            color: var(--color-text-muted);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background-color: rgba(212, 175, 55, 0.1);
+            color: var(--color-primary);
+        }
+
+        .menu-item i {
+            font-size: 1.25rem;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            color: var(--color-text);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-bg);
+            font-weight: bold;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-surface-light);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+
+        .stat-info p {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+
+        .stat-info h3 {
+            font-size: 2rem;
+            color: var(--color-text);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-sm);
+            background-color: rgba(212, 175, 55, 0.1);
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-card.success .stat-icon {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--color-success);
+        }
+
+        /* Lists Grid */
+        .lists-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        .card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-surface-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--color-surface-light);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--color-surface-light);
+        }
+
+        th {
+            color: var(--color-text-muted);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-pending {
+            background-color: rgba(212, 175, 55, 0.1);
+            color: var(--color-primary);
+        }
+
+        .badge-done {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--color-success);
+        }
+
+        /* Top Services */
+        .service-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .service-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .service-name {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .service-name i {
+            color: var(--color-primary);
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 992px) {
+            .lists-grid {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="logo">
+                <i class="ph-fill ph-scissors"></i>
+                <span>Barbearia <strong>Local Pro</strong></span>
+            </a>
+
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active">
+                    <i class="ph ph-squares-four"></i> Dashboard
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="ph ph-calendar"></i> Agendamentos
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="ph ph-users"></i> Clientes
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="ph ph-currency-dollar"></i> Financeiro
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="ph ph-scissors"></i> Serviços
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="ph ph-gear"></i> Configurações
+                </a>
+            </nav>
+
+            <div style="margin-top: auto;">
+                <a href="index.html" class="btn btn-outline btn-full">
+                    <i class="ph ph-arrow-left"></i> Voltar ao Site
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="page-header">
+                <div>
+                    <h1 class="page-title">Visão Geral</h1>
+                    <p style="color: var(--color-text-muted);">Bem-vindo de volta, João! Aqui está o resumo de hoje.</p>
+                </div>
+                <div class="user-profile">
+                    <span>Administrador</span>
+                    <div class="avatar">J</div>
+                </div>
+            </header>
+
+            <!-- KPI Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Agendamentos Hoje</p>
+                        <h3>14</h3>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="ph-fill ph-calendar-check"></i>
+                    </div>
+                </div>
+                
+                <div class="stat-card success">
+                    <div class="stat-info">
+                        <p>Faturamento Estimado</p>
+                        <h3>R$ 685,00</h3>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="ph-fill ph-currency-dollar"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Novos Clientes</p>
+                        <h3>+3</h3>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="ph-fill ph-user-plus"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Total de Clientes</p>
+                        <h3>428</h3>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="ph-fill ph-users"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lists-grid">
+                <!-- Tabela de Agendamentos -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Próximos Horários</h2>
+                        <button class="btn btn-primary btn-sm">Ver todos</button>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Horário</th>
+                                    <th>Cliente</th>
+                                    <th>Serviço</th>
+                                    <th>Profissional</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>10:00</strong></td>
+                                    <td>Ricardo Silva</td>
+                                    <td>Corte Simples</td>
+                                    <td>André</td>
+                                    <td><span class="badge badge-done">Concluído</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>10:30</strong></td>
+                                    <td>Marcos Oliveira</td>
+                                    <td>Degradê</td>
+                                    <td>André</td>
+                                    <td><span class="badge badge-done">Concluído</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>11:30</strong></td>
+                                    <td>Felipe Costa</td>
+                                    <td>Corte + Barba</td>
+                                    <td>Carlos</td>
+                                    <td><span class="badge badge-pending">Aguardando</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>14:00</strong></td>
+                                    <td>Lucas Pereira</td>
+                                    <td>Degradê</td>
+                                    <td>Paulo</td>
+                                    <td><span class="badge badge-pending">Agendado</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>15:30</strong></td>
+                                    <td>Thiago Mendes</td>
+                                    <td>Barba Completa</td>
+                                    <td>Carlos</td>
+                                    <td><span class="badge badge-pending">Agendado</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Serviços mais pedidos -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Top Serviços (Mês)</h2>
+                    </div>
+                    <div class="service-list">
+                        <div class="service-list-item">
+                            <div class="service-name">
+                                <i class="ph-fill ph-magic-wand"></i>
+                                <span>Degradê</span>
+                            </div>
+                            <strong>45%</strong>
+                        </div>
+                        <div class="service-list-item">
+                            <div class="service-name">
+                                <i class="ph-fill ph-user"></i>
+                                <span>Corte + Barba</span>
+                            </div>
+                            <strong>30%</strong>
+                        </div>
+                        <div class="service-list-item">
+                            <div class="service-name">
+                                <i class="ph-fill ph-scissors"></i>
+                                <span>Corte Simples</span>
+                            </div>
+                            <strong>15%</strong>
+                        </div>
+                        <div class="service-list-item">
+                            <div class="service-name">
+                                <i class="ph-fill ph-drop"></i>
+                                <span>Barba Completa</span>
+                            </div>
+                            <strong>10%</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>
